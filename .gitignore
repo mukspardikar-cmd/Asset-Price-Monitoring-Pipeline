@@ -1,0 +1,30 @@
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+airflow/.env
+airflow/project.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Logs
+logs/
+airflow/logs/
+
+# Airflow temporary files
+airflow/config/
+airflow/plugins/__pycache__/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
