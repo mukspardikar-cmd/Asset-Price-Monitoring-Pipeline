@@ -27,4 +27,4 @@ jobs:
           pip install pytest sqlalchemy
 
       - name: Run tests
-        run: pytest -v
+        run: python -m pytest -v
