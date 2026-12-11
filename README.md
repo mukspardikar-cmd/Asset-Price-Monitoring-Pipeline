@@ -1,3 +1,4 @@
+![Pipeline Tests](https://github.com/mukspardikar-cmd/Asset-Price-Monitoring-Pipeline/actions/workflows/tests.yml/badge.svg)
 # Asset Price Monitoring Pipeline
 
 An end-to-end data engineering project that collects foreign exchange (FX) rates and cryptocurrency prices, validates and transforms the data, detects unusual price movements, and stores the results in PostgreSQL and AWS S3.
