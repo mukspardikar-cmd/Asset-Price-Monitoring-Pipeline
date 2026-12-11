@@ -1,4 +1,5 @@
 
+
 name: Pipeline Tests
 
 on:
@@ -10,6 +11,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}
 
     steps:
       - name: Checkout repository
