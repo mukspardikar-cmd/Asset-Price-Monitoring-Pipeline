@@ -52,8 +52,10 @@ def get_engine():
             port=int(port),
             database=name
         )
-
-        engine = create_engine(url)
+        engine = create_engine(
+            url,
+            connect_args={"sslmode": "require"}
+        )
 
         # Test database connection
         with engine.connect() as conn:
