@@ -1,6 +1,11 @@
 ![Pipeline Tests](https://github.com/mukspardikar-cmd/Asset-Price-Monitoring-Pipeline/actions/workflows/tests.yml/badge.svg)
 # Asset Price Monitoring Pipeline
 
+ **Live Dashboard:** https://asset-price-monitoring-pipeline-mawywxesuvtnfyd4xf2egz.streamlit.app/
+
+A complete data engineering project for automated foreign exchange and cryptocurrency price monitoring using Python, Apache Airflow, PostgreSQL, AWS S3 and Streamlit.
+# Asset Price Monitoring Pipeline
+
 An end-to-end data engineering project that collects foreign exchange (FX) rates and cryptocurrency prices, validates and transforms the data, detects unusual price movements, and stores the results in PostgreSQL and AWS S3.
 
 ## Project Overview
