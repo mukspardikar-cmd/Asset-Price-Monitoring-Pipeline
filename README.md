@@ -1,67 +1,78 @@
-![Pipeline Tests](https://github.com/mukspardikar-cmd/Asset-Price-Monitoring-Pipeline/actions/workflows/tests.yml/badge.svg)
 # Asset Price Monitoring Pipeline
 
- **Live Dashboard:** https://asset-price-monitoring-pipeline-mawywxesuvtnfyd4xf2egz.streamlit.app/
+An automated end-to-end data engineering project that monitors foreign exchange (FX) rates and cryptocurrency prices, validates incoming data, detects price anomalies, and stores structured and raw data using PostgreSQL and AWS S3.
 
-A complete data engineering project for automated foreign exchange and cryptocurrency price monitoring using Python, Apache Airflow, PostgreSQL, AWS S3 and Streamlit.
-# Asset Price Monitoring Pipeline
+**Live Dashboard:** https://asset-price-monitoring-pipeline-mawywxesuvtnfyd4xf2egz.streamlit.app/
 
-An end-to-end data engineering project that collects foreign exchange (FX) rates and cryptocurrency prices, validates and transforms the data, detects unusual price movements, and stores the results in PostgreSQL and AWS S3.
+**GitHub Repository:** https://github.com/mukspardikar-cmd/Asset-Price-Monitoring-Pipeline
 
 ## Project Overview
 
-This pipeline monitors:
-- Foreign exchange rates using the Frankfurter API.
-- Cryptocurrency prices using the CoinGecko API.
+This project builds an automated ETL pipeline to collect and monitor financial market data.
 
-It uses Apache Airflow to orchestrate the workflow and AWS S3 to archive raw API responses.
+It extracts FX rates and cryptocurrency prices from public APIs, transforms and validates the data using Python and Pandas, identifies unusual price movements, and loads the processed records into PostgreSQL.
+
+Raw API responses are archived in AWS S3. GitHub Actions automates daily pipeline execution, while Apache Airflow is used for local workflow orchestration.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    A[Frankfurter FX API] --> C[Apache Airflow]
-    B[CoinGecko Crypto API] --> C
-    C --> D[Extract FX and Crypto]
-    D --> E[Archive Raw JSON in AWS S3]
-    E --> F[Transform and Validate with Pandas]
-    F --> G[Detect Price Anomalies]
-    G --> H[Load Data into PostgreSQL]
+    A[FX API] --> C[Python Extraction]
+    B[Crypto API] --> C
+    C --> D[Pandas Transformation]
+    D --> E[Data Validation]
+    E --> F[Anomaly Detection]
+    F --> G[PostgreSQL - Neon]
+    C --> H[AWS S3 - Raw Data]
+    I[GitHub Actions] --> C
+    J[Apache Airflow - Local] --> C
+    G --> K[Streamlit Dashboard]
+    K --> L[Plotly Visualizations]
 ```
 
-## Technology Stack
+## Tech Stack
 
 - **Programming:** Python
-- **Data Processing:** Pandas
-- **Orchestration:** Apache Airflow
-- **Database:** PostgreSQL
-- **Database Connectivity:** SQLAlchemy
-- **Cloud Storage:** AWS S3
-- **AWS SDK:** Boto3
-- **APIs:** Frankfurter, CoinGecko
+- **Data Processing:** Pandas, Requests
+- **Database:** PostgreSQL, Neon
+- **Cloud Storage:** AWS S3, Boto3
+- **Workflow Orchestration:** Apache Airflow
+- **Automation & CI/CD:** GitHub Actions
+- **Dashboard:** Streamlit, Plotly
 - **Testing:** Pytest
-- **Containerization:** Docker
+- **Deployment:** Streamlit Community Cloud
 
 ## Key Features
 
-- Extracts FX and cryptocurrency prices from REST APIs.
-- Runs FX and crypto extraction as independent Airflow tasks.
-- Archives raw API responses in AWS S3 as JSON files.
-- Transforms nested API responses into structured datasets.
-- Validates data and filters invalid or negative prices.
-- Detects price movements exceeding a configurable 5% threshold.
-- Stores processed data in PostgreSQL.
-- Uses database conflict handling to avoid duplicate records.
-- Includes automated tests using Pytest.
+- Automated extraction of foreign exchange rates and cryptocurrency prices.
+- Data transformation and validation using Pandas.
+- Detection of unusual price movements using a 5% threshold.
+- PostgreSQL storage with duplicate prevention using a composite primary key.
+- Raw API response archival in AWS S3.
+- Daily ETL execution through GitHub Actions.
+- Local workflow orchestration using Apache Airflow.
+- Interactive dashboard with asset metrics, price trends, anomaly monitoring, and data tables.
+- Automated test execution through GitHub Actions.
 
-## Pipeline Workflow
+## Assets Monitored
 
-1. Extract FX rates and cryptocurrency prices.
-2. Archive raw API responses in AWS S3.
-3. Flatten and validate the extracted data using Pandas.
-4. Compare current prices with previous available prices.
-5. Flag unusual price movements.
-6. Load processed records into PostgreSQL.
+- **Cryptocurrency:** Bitcoin, Ethereum, Solana.
+- **Foreign Exchange:** USD-based exchange rates for selected currencies.
+
+## Dashboard
+
+The Streamlit dashboard provides:
+
+- Total assets monitored.
+- Total records stored.
+- Number of detected anomalies.
+- Latest data date.
+- Asset price trend visualizations.
+- Anomaly monitoring.
+- Asset-level data table.
+
+[Open Live Dashboard](https://asset-price-monitoring-pipeline-mawywxesuvtnfyd4xf2egz.streamlit.app/)
 
 ## Project Structure
 
@@ -69,18 +80,13 @@ flowchart TD
 Asset-Price-Monitoring-Pipeline/
 │
 ├── airflow/
-│   ├── dags/
-│   │   └── asset_price_monitoring_dag.py
-│   ├── Dockerfile
-│   ├── docker-compose.yaml
-│   └── requirements.txt
-│
 ├── tests/
-│   ├── test_extract.py
-│   ├── test_load.py
-│   ├── test_pipeline.py
-│   └── test_transform.py
+├── .github/
+│   └── workflows/
+│       ├── tests.yml
+│       └── daily_pipeline.yml
 │
+├── app.py
 ├── extract_fx.py
 ├── extract_crypto.py
 ├── transform.py
@@ -88,10 +94,10 @@ Asset-Price-Monitoring-Pipeline/
 ├── pipeline.py
 ├── s3_upload.py
 ├── requirements.txt
-└── .gitignore
+└── README.md
 ```
 
-## Setup and Installation
+## Run Locally
 
 ### 1. Clone the repository
 
@@ -100,78 +106,78 @@ git clone https://github.com/mukspardikar-cmd/Asset-Price-Monitoring-Pipeline.gi
 cd Asset-Price-Monitoring-Pipeline
 ```
 
-### 2. Create a virtual environment
-
-```bash
-python -m venv venv
-```
-
-Activate it on Windows:
-
-```powershell
-.\venv\Scripts\Activate
-```
-
-### 3. Install dependencies
+### 2. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 3. Configure environment variables
 
 Create a `.env` file in the project root:
 
 ```env
-DB_HOST=localhost
-DB_PORT=5433
-DB_NAME=asset_rates
-DB_USER=your_username
-DB_PASSWORD=your_password
+DB_HOST=your_database_host
+DB_PORT=5432
+DB_NAME=your_database_name
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
+
 AWS_ACCESS_KEY_ID=your_aws_access_key
 AWS_SECRET_ACCESS_KEY=your_aws_secret_key
-AWS_DEFAULT_REGION=ap-south-1
+AWS_DEFAULT_REGION=your_aws_region
 ```
 
-Use your own PostgreSQL and AWS credentials. Never commit `.env` files or credentials to GitHub.
+Use your own credentials. Never commit `.env` to GitHub.
 
-### 5. Run the pipeline
+### 4. Run the ETL pipeline
 
 ```bash
 python pipeline.py
 ```
 
-### 6. Run tests
+### 5. Launch the dashboard
 
 ```bash
-pytest -v
+streamlit run app.py
 ```
 
-## Apache Airflow
+## Automation
 
-The project includes a Docker-based Apache Airflow setup.
+GitHub Actions runs the daily ETL workflow using repository secrets for database credentials.
 
-To start Airflow, navigate to the `airflow` directory and configure the required environment files before starting the services.
+The scheduled workflow is configured for 00:30 UTC (06:00 IST). It can also be triggered manually using the GitHub Actions interface.
 
-```bash
-docker compose up -d
-```
+A separate workflow runs automated tests on code changes.
 
-Open the Airflow UI at:
+## Data Quality & Reliability
 
-`http://localhost:8080`
+- Validates incoming records.
+- Handles invalid and missing values.
+- Flags price movements exceeding the configured 5% threshold.
+- Prevents duplicate records using a composite primary key.
+- Separates raw data archival from structured database storage.
 
-The DAG is named `asset_price_monitoring`.
+## Current Execution Status
+
+The daily GitHub Actions ETL workflow has successfully executed.
+
+Latest verified execution:
+- 8 rows processed for insertion.
+- PostgreSQL table ready.
+- 0 anomalies flagged in the verified run.
+
+The dashboard currently displays 8 asset records. Historical trend analysis will become more informative as daily records accumulate.
 
 ## Future Improvements
 
-- Implement GitHub Actions for automated testing and CI.
-- Add monitoring and alert notifications.
-- Improve anomaly detection with historical price analysis.
-- Deploy the pipeline to a cloud-based execution environment.
+- Expand historical price analysis.
+- Add configurable anomaly thresholds.
+- Implement advanced anomaly detection.
+- Add more financial assets and currencies.
+- Improve dashboard filtering and reporting.
 
-## Author
+---
 
-**Mukta Pardikar**
-
-GitHub: [mukspardikar-cmd](https://github.com/mukspardikar-cmd)
+**Author:** Mukta Pardikar  
+**GitHub:** [mukspardikar-cmd](https://github.com/mukspardikar-cmd)
